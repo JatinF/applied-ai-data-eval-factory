@@ -3,19 +3,34 @@
 Enterprise Support Resolution is a local data-development loop. It classifies a support ticket, retrieves runbooks, drafts a resolution, and optionally selects a tool. The same held-out tickets score every iteration.
 
 ```mermaid
-flowchart TD
+---
+config:
+  look: handDrawn
+  theme: neutral
+---
+flowchart TB
   rawTickets[Raw tickets and documents]
-  profileStage[Profiling and quality checks]
-  labelFns[Labeling functions]
-  labelModel[Local probabilistic label model]
-  reviewStage[Programmed adjudication]
-  synthStage[Synthetic training rows]
-  benchStage[Versioned benchmark]
-  compareStage[Baseline prompt RAG linear agent]
-  failStage[Failure taxonomy]
-  refineStage[Curate and retrain]
+
+  subgraph localBand[LOCAL measured]
+    profileStage[Profiling and quality checks]
+    labelFns[Labeling functions]
+    labelModel[Local probabilistic label model]
+    reviewStage[Programmed adjudication]
+    synthStage[Synthetic training rows]
+    benchStage[Versioned benchmark]
+    compareStage[Baseline prompt RAG linear agent]
+    failStage[Failure taxonomy]
+    refineStage[Curate and retrain]
+  end
+
+  subgraph hostedBand[Hosted LLM not-run]
+    llmNode[Hosted model calls]
+    loraNode[LoRA training]
+  end
+
   rawTickets --> profileStage --> labelFns --> labelModel --> reviewStage
   reviewStage --> synthStage --> benchStage --> compareStage --> failStage --> refineStage
+  hostedBand -.->|not-run| compareStage
 ```
 
 The raw set is generated in process. Gold types come from the generator and are used for evaluation and for reporting labeling-function accuracy. The label model fit does not read them.
