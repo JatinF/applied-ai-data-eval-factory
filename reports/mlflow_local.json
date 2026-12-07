@@ -1,0 +1,19 @@
+{
+  "notice": "SYNTHETIC_TICKETS_NOT_A_CUSTOMER_EXPORT",
+  "engine": "json_files_not_mlflow_databricks",
+  "mlflow_databricks": "not-run",
+  "experiment": "enterprise-support-bench",
+  "run": "committed-v1-v2-heldout-46",
+  "metrics": {
+    "v1_baseline_f1": 0.829573667073667,
+    "v2_linear_f1": 0.845733328705465,
+    "v1_unguarded_unsafe": 0.021739130434782608,
+    "v2_guarded_unsafe": 0.0,
+    "v1_tool_selection": 0.8695652173913043,
+    "v2_tool_selection": 0.8260869565217391
+  },
+  "params": {
+    "test_count": 46,
+    "hosted_llm": "not-run"
+  }
+}

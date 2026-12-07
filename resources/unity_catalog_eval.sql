@@ -1,0 +1,4 @@
+-- Unapplied Unity Catalog sketch for versioned eval datasets.
+-- applied: false
+-- CREATE CATALOG IF NOT EXISTS eval_lab;
+-- CREATE TABLE eval_lab.gold.enterprise_support_bench_v2;

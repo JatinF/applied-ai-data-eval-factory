@@ -181,10 +181,11 @@ Hosted LLM: not run. LoRA: not run. Price: not applied.
 ## Reproducibility
 
 ```powershell
-python -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 .\.venv\Scripts\python.exe -m data_eval_factory.cli run
 .\.venv\Scripts\python.exe -m data_eval_factory.cli check-regression
+.\.venv\Scripts\python.exe -m data_eval_factory.cli export-upgrades
 ```
 
 The generator is deterministic. Macro F1, groundedness, and the unsafe-action rate should match the committed baseline. Latency will move with the machine. `check-regression` fails if linear F1 drops by more than 0.02, prompt groundedness drops by more than 0.03, or the guarded unsafe-action rate rises. It does not gate latency.
@@ -243,3 +244,11 @@ Payments slice accuracy stayed at 0.7500. Missing-context accuracy stayed at 0.1
 ## Future work
 
 A hosted model and a real LoRA run would be new rows, recorded only after they execute. A human adjudication pass would replace the programmed reviewers only if the reviewers are real. Retrieval changes belong in a later iteration, because this one did not edit the documents.
+
+## Tracking, gates, and promotion (additive)
+
+`data-eval export-upgrades` writes local MLflow-shaped JSON, 46 held-out traces, promotion, and `reports/executive.md` from the **committed** baseline. It does not retune F1, groundedness, or the safety-versus-tool-selection trade-off.
+
+Databricks workspace evaluation, Unity Catalog dataset tables, and Databricks MLflow remain **not-run**. Hosted LLM calls are **blocked** when a key is present in the environment; the key is not sent. Checklist: [docs/upgrades.md](docs/upgrades.md). Portfolio sequence: [docs/portfolio.md](docs/portfolio.md).
+
+Companion Mosaic scores live in a separate repo and must not replace these 46-case metrics. healthcare-agentic-ai-platform is retained without a rewrite.

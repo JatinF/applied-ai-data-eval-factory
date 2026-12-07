@@ -1,0 +1,11 @@
+{
+  "notice": "SYNTHETIC_TICKETS_NOT_A_CUSTOMER_EXPORT",
+  "databricks_workspace": "not-run",
+  "unity_catalog": "not-run",
+  "mlflow_databricks": "not-run",
+  "mlflow_local": "json-files",
+  "native_databricks_evaluation": "not-run",
+  "hosted_llm": "blocked",
+  "credentials_sent": "false",
+  "deployment": "NO-GO"
+}

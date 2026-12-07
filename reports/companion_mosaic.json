@@ -1,0 +1,9 @@
+{
+  "notice": "SYNTHETIC_TICKETS_NOT_A_CUSTOMER_EXPORT",
+  "kind": "foreign_lab_not_this_benchmark",
+  "path": "databricks-mosaic-ai-fde-delivery-platform/benchmarks/latest.json",
+  "foreign_eval_passed": 5,
+  "foreign_eval_n": 5,
+  "foreign_release": "NO-GO",
+  "this_factory_scores_unchanged": true
+}

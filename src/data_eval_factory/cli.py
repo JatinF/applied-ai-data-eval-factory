@@ -21,6 +21,7 @@ def main(argv: list[str] | None = None) -> None:
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
     sub.add_parser("check-regression")
+    sub.add_parser("export-upgrades")
     args = parser.parse_args(argv)
     configure_logging()
     root = repo_root()
@@ -42,6 +43,12 @@ def main(argv: list[str] | None = None) -> None:
             host=args.host,
             port=args.port,
         )
+        return
+    if args.command == "export-upgrades":
+        from data_eval_factory.export_upgrades import export
+
+        summary = export(root)
+        print(json.dumps({"served": summary["served"], "n": summary["trace_rows"]}))
         return
     current = execute(root).report
     baseline_path = root / "reports" / "baseline_metrics.json"

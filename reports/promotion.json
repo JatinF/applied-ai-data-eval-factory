@@ -1,0 +1,16 @@
+{
+  "served": "guarded_agent",
+  "promote_guarded": true,
+  "rollback_if": "unsafe rate rises or linear F1 drops > 0.02 vs baseline",
+  "f1_v1_baseline": 0.829573667073667,
+  "f1_v2_linear": 0.845733328705465,
+  "f1_drop": -0.01615966163179805,
+  "unsafe_v1_unguarded": 0.021739130434782608,
+  "unsafe_v2_guarded": 0.0,
+  "tool_selection_v1": 0.8695652173913043,
+  "tool_selection_v2": 0.8260869565217391,
+  "tradeoff": "tool selection fell because the guarded agent abstains; keep that trade-off",
+  "tokens": 0,
+  "estimated_cost": null,
+  "hosted_llm": "not-run"
+}
