@@ -252,3 +252,7 @@ A hosted model and a real LoRA run would be new rows, recorded only after they e
 Databricks workspace evaluation, Unity Catalog dataset tables, and Databricks MLflow remain **not-run**. Hosted LLM calls are **blocked** when a key is present in the environment; the key is not sent. Checklist: [docs/upgrades.md](docs/upgrades.md). Portfolio sequence: [docs/portfolio.md](docs/portfolio.md).
 
 Companion Mosaic scores live in a separate repo and must not replace these 46-case metrics. healthcare-agentic-ai-platform is retained without a rewrite.
+
+## Coding-agent eval (additive)
+
+`data-eval coding-eval` scores synthetic patches and CI repair. It does not change the frozen 46-case ticket F1 table. Hosted LLM judges stay not-run. A local rubric judge is compared with an overconfident always-pass stand-in.

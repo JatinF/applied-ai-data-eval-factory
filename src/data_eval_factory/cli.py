@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> None:
     serve.add_argument("--port", type=int, default=8000)
     sub.add_parser("check-regression")
     sub.add_parser("export-upgrades")
+    sub.add_parser("coding-eval")
     args = parser.parse_args(argv)
     configure_logging()
     root = repo_root()
@@ -49,6 +50,15 @@ def main(argv: list[str] | None = None) -> None:
 
         summary = export(root)
         print(json.dumps({"served": summary["served"], "n": summary["trace_rows"]}))
+        return
+    if args.command == "coding-eval":
+        from data_eval_factory.coding_eval import run as coding_run
+
+        body = coding_run()
+        (root / "reports" / "coding_eval.json").write_text(
+            json.dumps(body, indent=2) + "\n", encoding="utf-8"
+        )
+        print(json.dumps({"n": body["n"], "patch_correctness": body["patch_correctness"]}))
         return
     current = execute(root).report
     baseline_path = root / "reports" / "baseline_metrics.json"

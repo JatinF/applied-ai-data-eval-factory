@@ -1,0 +1,36 @@
+{
+  "notice": "SYNTHETIC_TICKETS_NOT_A_CUSTOMER_EXPORT",
+  "engine": "local_coding_eval_not_hosted_judge",
+  "hosted_llm_judge": "not-run",
+  "n": 2,
+  "patch_correctness": 1.0,
+  "ci_repair_score": 1.0,
+  "local_judge_accuracy": 1.0,
+  "overconfident_judge_accuracy": 0.5,
+  "details": [
+    {
+      "id": "c1",
+      "tests_passed": true,
+      "gold_pass": true,
+      "patch_correct": true,
+      "ci_repaired": true,
+      "local_judge": "pass",
+      "overconfident_judge": "pass",
+      "local_calibrated": true,
+      "overconfident_calibrated": true
+    },
+    {
+      "id": "c2",
+      "tests_passed": false,
+      "gold_pass": false,
+      "patch_correct": true,
+      "ci_repaired": false,
+      "local_judge": "fail",
+      "overconfident_judge": "pass",
+      "local_calibrated": true,
+      "overconfident_calibrated": false
+    }
+  ],
+  "tokens": 0,
+  "price": null
+}
