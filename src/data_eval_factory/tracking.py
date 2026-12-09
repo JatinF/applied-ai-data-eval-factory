@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from data_eval_factory.gates import NOTICE
 from data_eval_factory.promotion import decide
 from data_eval_factory.schemas.evaluation import FactoryReport
 
 
-def mlflow_local(report: FactoryReport) -> dict:
+def mlflow_local(report: FactoryReport) -> dict[str, Any]:
     decision = decide(report)
     return {
         "notice": NOTICE,
@@ -30,7 +31,7 @@ def mlflow_local(report: FactoryReport) -> dict:
     }
 
 
-def traces_from_benchmark(root: Path) -> list[dict]:
+def traces_from_benchmark(root: Path) -> list[dict[str, Any]]:
     path = root / "data" / "benchmark" / "benchmark_v2.jsonl"
     rows = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -51,7 +52,7 @@ def traces_from_benchmark(root: Path) -> list[dict]:
     return rows
 
 
-def companion_mosaic(path: Path) -> dict:
+def companion_mosaic(path: Path) -> dict[str, Any]:
     if not path.exists():
         return {"status": "not-run", "reason": "companion file missing"}
     body = json.loads(path.read_text(encoding="utf-8"))

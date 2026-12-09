@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from data_eval_factory.schemas.evaluation import FactoryReport, SystemScore
 
 MAX_F1_DROP = 0.02
@@ -16,7 +18,7 @@ def _find(report: FactoryReport, iteration: str, name: str) -> SystemScore:
     raise KeyError(name)
 
 
-def decide(report: FactoryReport) -> dict:
+def decide(report: FactoryReport) -> dict[str, Any]:
     unguarded = _find(report, "v1", "unguarded_agent")
     guarded = _find(report, "v2", "guarded_agent")
     linear = _find(report, "v2", "linear_finetune")

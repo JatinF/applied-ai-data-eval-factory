@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 
 from data_eval_factory.data.loader import repo_root
 from data_eval_factory.gates import report as gates_report
@@ -19,7 +20,7 @@ def _dump(path: Path, payload: object) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def export(root: Path | None = None) -> dict:
+def export(root: Path | None = None) -> dict[str, Any]:
     root = root or repo_root()
     report = load_committed(root)
     decision = decide(report)
@@ -53,7 +54,7 @@ def export(root: Path | None = None) -> dict:
     }
 
 
-def _executive(report: FactoryReport, decision: dict, gates: dict) -> str:
+def _executive(report: FactoryReport, decision: dict[str, Any], gates: dict[str, Any]) -> str:
     f1_v1 = decision["f1_v1_baseline"]
     f1_v2 = decision["f1_v2_linear"]
     tool_v1 = decision["tool_selection_v1"]

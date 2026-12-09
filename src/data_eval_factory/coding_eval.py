@@ -3,14 +3,25 @@
 from __future__ import annotations
 
 import ast
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any, TypedDict
 
 NOTICE = "SYNTHETIC_TICKETS_NOT_A_CUSTOMER_EXPORT"
 
-TASKS = (
+
+class CodingTask(TypedDict):
+    id: str
+    source: str
+    patch: str
+    test: str
+    gold_pass: bool
+
+
+TASKS: tuple[CodingTask, ...] = (
     {
         "id": "c1",
         "source": "def add(a, b):\n    return a - b\n",
@@ -34,9 +45,12 @@ def _execute(source: str, patch: str, test: str) -> bool:
         (root / "app.py").write_text(patch, encoding="utf-8")
         (root / "test_app.py").write_text(test, encoding="utf-8")
         ast.parse(source)
+        # The synthetic patch is not package code: keep pytest-cov out of the child.
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("COV_CORE_", "COVERAGE_"))}
         proc = subprocess.run(
             [sys.executable, "test_app.py"],
             cwd=root,
+            env=env,
             capture_output=True,
             text=True,
             timeout=30,
@@ -53,8 +67,8 @@ def overconfident_judge(_tests_passed: bool) -> str:
     return "pass"
 
 
-def run() -> dict:
-    rows = []
+def run() -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
     for task in TASKS:
         passed = _execute(task["source"], task["patch"], task["test"])
         gold = task["gold_pass"]
