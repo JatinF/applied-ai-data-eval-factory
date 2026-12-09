@@ -216,6 +216,16 @@ The corpus is small, synthetic, and template-heavy. Token overlap between train 
 
 Payments slice accuracy stayed at 0.7500. Missing-context accuracy stayed at 0.1250. Graded Recall@5 stayed at 0.9022.
 
+### To reach GO
+
+Each item is a gate this repository has not passed yet. Tick it only with a recorded run.
+
+- [ ] Grow the corpus past the template set and remove train/test token overlap.
+- [ ] Replace code reviewers with at least two human annotators and report agreement.
+- [ ] Swap hashed retrieval for a trained embedding model and compare Graded Recall@5 against 0.9022.
+- [ ] Raise missing-context accuracy above 0.1250 and payments slice accuracy above 0.7500.
+- [ ] Load-test outside one workstation loop and record latency under real traffic.
+
 ## Future work
 
 A hosted model and a real LoRA run would be new rows, recorded only after they execute. A human adjudication pass would replace the programmed reviewers only if the reviewers are real. Retrieval changes belong in a later iteration, because this one did not edit the documents.
