@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="319" viewBox="0 0 1400 319" font-family="'Segoe Print', 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" role="img" aria-label="V1 → V2: change the data, keep the test set">
+<title>V1 → V2: change the data, keep the test set</title>
+<rect x="0" y="0" width="1400" height="319" rx="14" fill="#fffdf8"/>
+<polygon points="152.0,116.6 491.5,116.3 491.0,234.5 150.9,235.1" fill="#ececec"/>
+<path d="M151.6,117.1 Q322.0,115.7 492.5,118.7 M151.9,118.3 Q322.8,117.6 493.6,118.2 M491.7,113.6 Q491.5,174.0 490.1,234.4 M491.6,113.4 Q491.7,174.5 491.1,235.5 M492.1,234.4 Q322.5,235.8 152.8,234.9 M493.3,234.9 Q322.6,234.1 152.0,235.7 M152.8,236.8 Q154.4,176.0 153.2,115.2 M151.9,235.8 Q152.5,175.4 153.3,114.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="321.8" y="140.2" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">V1</text>
+<text x="321.8" y="164.8" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">13 labeling functions</text>
+<text x="321.8" y="181.4" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">baseline_ml accuracy 0.8261</text>
+<text x="321.8" y="198.1" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">prompt grounded 0.5000</text>
+<text x="321.8" y="214.7" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">unguarded agent unsafe 0.0217</text>
+<polygon points="529.1,118.7 870.2,118.3 870.6,234.3 531.7,235.4" fill="#fdf0c4"/>
+<path d="M529.3,119.0 Q700.1,116.0 870.9,118.4 M529.0,118.3 Q700.5,117.2 872.0,118.7 M868.0,116.4 Q869.5,176.6 868.4,236.9 M869.7,115.6 Q868.0,176.6 868.5,237.5 M869.5,235.9 Q699.7,237.2 529.8,235.8 M869.2,234.7 Q699.6,237.5 529.9,236.0 M530.3,235.7 Q529.3,176.1 531.1,116.6 M530.7,235.5 Q531.4,176.8 531.0,118.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="700.0" y="140.2" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">What changed</text>
+<text x="700.0" y="164.8" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">+ lf_db_error_code · lf_pay_error_code</text>
+<text x="700.0" y="181.4" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">+ lf_auth_on_payments</text>
+<text x="700.0" y="198.1" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">training-row filter · approved variants</text>
+<text x="700.0" y="214.7" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">prompt drops glossary appendix</text>
+<polygon points="909.2,118.5 1248.0,116.2 1248.9,236.2 910.6,236.2" fill="#d5f0da"/>
+<path d="M906.7,118.3 Q1077.3,115.9 1247.9,117.0 M906.8,117.6 Q1077.3,115.2 1247.9,116.9 M1246.3,118.4 Q1247.6,177.1 1247.6,235.7 M1247.0,117.3 Q1245.3,177.3 1246.5,237.3 M1248.3,234.2 Q1077.5,232.4 906.8,234.5 M1248.4,234.0 Q1078.3,236.7 908.2,235.1 M909.2,238.3 Q908.8,178.3 909.9,118.3 M908.8,236.5 Q910.1,177.2 909.7,118.0" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="1078.2" y="148.6" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#1e1e1e" font-weight="600">V2</text>
+<text x="1078.2" y="173.1" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">linear_finetune accuracy 0.8478</text>
+<text x="1078.2" y="189.8" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">prompt grounded 1.0000</text>
+<text x="1078.2" y="206.4" font-size="13" text-anchor="middle" dominant-baseline="central" fill="#3c4043" font-weight="400">guarded agent unsafe 0.0000</text>
+<path d="M497.7,176.2 Q511.0,176.8 524.3,177.2 M498.3,176.9 Q511.3,176.6 524.2,176.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M512.1,181.8 Q517.8,179.0 523.5,176.3 M512.4,182.6 Q518.1,179.8 523.9,176.9" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M512.6,170.7 Q518.1,173.5 523.7,176.3 M511.9,171.0 Q518.1,173.9 524.3,176.8" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M876.3,176.9 Q888.9,177.0 901.6,176.7 M876.5,176.9 Q889.3,176.6 902.1,176.1" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M890.2,182.4 Q896.4,179.4 902.5,176.4 M890.8,182.4 Q896.3,179.2 901.8,176.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M890.8,171.1 Q896.2,174.0 901.8,176.8 M890.5,170.7 Q896.4,173.4 902.1,176.2" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="40.0" y="283.0" font-size="14" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">Latency is perf_counter around each test item from one local run, not a serving SLO. No model API was called.</text>
+<text x="36.0" y="36.0" font-size="26" text-anchor="start" dominant-baseline="central" fill="#1e1e1e" font-weight="700">V1 → V2: change the data, keep the test set</text>
+<text x="36.0" y="66.0" font-size="14.5" text-anchor="start" dominant-baseline="central" fill="#5f6368" font-weight="400">Paired comparison: the same 46 test ids in both iterations. Retrieval index unchanged (Recall@5 0.9022).</text>
+</svg>
